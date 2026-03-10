@@ -67,7 +67,6 @@ public class PreparedStatementStudentRepository implements StudentRepository {
     @Override
     public int update(Student student){
         //todo#3 학생 수정 , name 수정
-        // 요구사항에 맞춰 name 컬럼만 업데이트하도록 SQL 구성
         String sql = "UPDATE jdbc_students SET name = ? WHERE id = ?";
 
         try (Connection connection = DbUtils.getConnection();
