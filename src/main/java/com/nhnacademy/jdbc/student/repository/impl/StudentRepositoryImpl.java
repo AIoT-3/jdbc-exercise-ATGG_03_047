@@ -5,10 +5,8 @@ import com.nhnacademy.jdbc.student.domain.Student;
 import com.nhnacademy.jdbc.student.repository.StudentRepository;
 import lombok.extern.slf4j.Slf4j;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.time.LocalDateTime;
+import java.util.*;
 
 @Slf4j
 public class StudentRepositoryImpl implements StudentRepository {
@@ -122,14 +120,55 @@ public class StudentRepositoryImpl implements StudentRepository {
 
     @Override
     public long totalCount(Connection connection) {
-        //todo#4 totalCount 구현
-        return 0l;
+        //todo#4 totalCount 구현 완료
+        String sql = "SELECT COUNT(*) FROM jdbc_students";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rs = statement.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getLong(1); // 첫 번째 컬럼의 값을 long 타입으로 가져옴
+            }
+
+        } catch (SQLException e) {
+            log.error("totalCount 조회 중 오류 발생", e);
+            throw new RuntimeException(e);
+        }
+
+        return 0L;
     }
 
     @Override
     public Page<Student> findAll(Connection connection, int page, int pageSize) {
         //todo#5 페이징 처리 구현
-        return null;
+        if(page <= 0 || pageSize <= 0){
+            throw new IllegalArgumentException("page <= 0 || page Size <= 0");
+        }
+
+        String sql = "SELECT * FROM jdbc_students LIMIT ?, ?";
+
+        try(PreparedStatement statement = connection.prepareStatement(sql)){
+            statement.setInt(1, (page - 1) * pageSize);
+            statement.setInt(2, pageSize);
+            ResultSet rs = statement.executeQuery();
+            List<Student> students = new LinkedList<>();
+            while(rs.next()){
+                Student student = new Student(
+                        rs.getString("id"),
+                rs.getString("id"),
+
+                Student.GENDER.valueOf(rs.getString("gender")),
+                        rs.getInt("age"),
+                        rs.getObject("created_at", LocalDateTime.class)
+                );
+                students.add(student);
+            }
+            return  new Page<>(students, totalCount(connection));
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
 }
