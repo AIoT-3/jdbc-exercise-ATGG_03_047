@@ -62,7 +62,6 @@ public class BankServiceImpl implements BankService {
     @Override
     public void dropAccount(Connection connection, long accountNumber) {
         //todo#17 account 삭제
-        
     }
 
 }
