@@ -14,9 +14,10 @@ public class DbUtils {
     static {
         BasicDataSource basicDataSource = new BasicDataSource();
         //todo#0 {ip},{database},{username},{password} 설정 합니다.
-        basicDataSource.setUrl("jdbc:mysql://{ip}:3306/{database}");
-        basicDataSource.setUsername("{username}");
-        basicDataSource.setPassword("{password}");
+        basicDataSource.setUrl("jdbc:mysql://s4.java21.net:3306/nhn_academy_47");
+        basicDataSource.setUsername("nhn_academy_47");
+        basicDataSource.setPassword("([wn5DuzeGlRiy)R");
+
 
         basicDataSource.setInitialSize(5);
         basicDataSource.setMaxTotal(5);
